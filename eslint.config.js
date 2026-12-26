@@ -4,7 +4,10 @@ import globals from 'globals';
 export default [
   { ignores: ['dist/', 'build/', 'playwright-report/', 'test-results/'] },
   js.configs.recommended,
-  { files: ['src/**/*.js'], languageOptions: { globals: globals.browser } },
+  {
+    files: ['src/**/*.js', 'public/**/*.js'],
+    languageOptions: { globals: globals.browser },
+  },
   {
     files: [
       'scripts/**/*.mjs',
