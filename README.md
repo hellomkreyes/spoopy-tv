@@ -56,6 +56,10 @@ npm run dev
 
 Japanese copy is linted by extracting every Japanese string from the JSON files and running textlint on the result. That catches typos and style slips; MK reviews the copy before launch.
 
+## Bantay 🐕
+
+Open the browser console: the red wax seal is *bantay* ("guard"), M.K.'s mark in Baybayin. It lives in `public/bantay.js`, copied as-is from the [chibimuere](https://github.com/hellomkreyes/chibimuere) repo. Edit it there first.
+
 ## Accessibility
 
 - At most 3 cuts per second, so holding an arrow key cannot strobe.

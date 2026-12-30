@@ -122,3 +122,16 @@ test('on air: header, guide, LED and self-hosted fonts', async ({ page }) => {
     );
   });
 });
+
+test('console: the bantay seal prints once, with the CSP in force', async ({
+  page,
+}) => {
+  const seals = [];
+  page.on(
+    'console',
+    (msg) => /[\u2801-\u28FF]/.test(msg.text()) && seals.push(msg.text()),
+  );
+  const errors = await visit(page, '12:00');
+  await expect.poll(() => seals.length).toBe(1);
+  expect(errors).toEqual([]);
+});
